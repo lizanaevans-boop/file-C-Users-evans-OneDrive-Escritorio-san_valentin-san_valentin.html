@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>💘 Para ti 💘</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffd1e8, #ffe6f2);
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    text-align: center;
+}
+
+/* Contenedor principal */
+.container {
+    position: relative;
+    z-index: 2;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Foto */
+img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #ff5fa2;
+    margin-bottom: 15px;
+}
+
+/* Textos */
+h1 {
+    color: #c2185b;
+    margin-bottom: 5px;
+}
+
+h2 {
+    color: #880e4f;
+}
+
+/* Botones */
+button {
+    font-size: 18px;
+    padding: 12px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+#si {
+    background-color: #ff4081;
+    color: white;
+}
+
+#no {
+    background-color: #e0e0e0;
+    position: absolute;
+}
+
+#musica {
+    background-color: #c2185b;
+    color: white;
+}
+
+/* Corazones */
+.heart {
+    position: absolute;
+    color: pink;
+    font-size: 20px;
+    animation: flotar 6s linear infinite;
+}
+
+@keyframes flotar {
+    0% {
+        bottom: -10px;
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        bottom: 110%;
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <img src="foto.jpg" alt="Tu foto 💖">
+
+    <h1>💌 Tengo una pregunta para ti 💌</h1>
+    <h2>¿Quieres ser mi San Valentín? 💘</h2>
+
+    <button id="si" onclick="respuestaSi()">💖 Sí</button>
+    <button id="no" onmouseover="moverNo()">💔 No</button>
+    <br><br>
+
+    <button id="musica" onclick="abrirMusica()">🎵 A dónde vamos – Morat</button>
+</div>
+
+<script>
+/* Botón NO se mueve */
+function moverNo() {
+    const no = document.getElementById("no");
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+    no.style.left = x + "px";
+    no.style.top = y + "px";
+}
+
+/* Respuesta SÍ */
+function respuestaSi() {
+    alert(
+        "😍 Sabía que dirías que sí 💖\n\n" +
+        "Prometo cuidarte, hacerte reír y compartir momentos lindos contigo ✨\n" +
+        "No se si seamos para siempre pero si que te amo con todo mi ser, hare todo lo posible para hacerte feliz no me importa como te veas o que hagas yo solo que te amo por lo que eres y solo me importa que seas feliz, cada que te diga lo que siento por ti te amo mucho"
+    );
+}
+
+/* Música */
+function abrirMusica() {
+    window.open(
+        "https://www.youtube.com/results?search_query=morat+a+donde+vamos",
+        "_blank"
+    );
+}
+
+/* Crear corazones flotando */
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}, 300);
+</script>
+
+</body>
+</html>
